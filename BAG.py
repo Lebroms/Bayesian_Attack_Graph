@@ -1,9 +1,9 @@
-from pgmpy.models import BayesianNetwork
+from pgmpy.models import DiscreteBayesianNetwork
 from pgmpy.factors.discrete import TabularCPD
 from pgmpy.inference import VariableElimination
 
 # Definizione della struttura del Bayesian Attack Graph
-model = BayesianNetwork()
+model = DiscreteBayesianNetwork()
 
 
 nodi=['Remote_Attacker','Root_access_on_web_server','Root_access_on_email_server',
@@ -168,8 +168,8 @@ print(result_diagnostic_1)
 
 
 result_diagnostic_2=inference.query(variables=['Firewall_4_bypass'], evidence={"PLC_2_control": 1}) 
-#esempio di inferenza diagnostica: si vede la probabilità che l'autentication server sia stato 
-#compromesso per compromettere il PLC_1 che è l'evidenza
+#esempio di inferenza diagnostica: si vede la probabilità che il Firewall 4 sia stato 
+#superato per compromettere il PLC_2 che è l'evidenza
 print(result_diagnostic_2)
 
 
